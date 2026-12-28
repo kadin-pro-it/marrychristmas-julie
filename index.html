@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#110c19">
+  <meta name="description" content="Личная новогодняя визуальная новелла для Юлии.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Полночь · По ту сторону судьбы</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="story.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <main id="app">
+    <section class="start" id="start" aria-label="Начало новеллы">
+      <div class="cover-art" aria-hidden="true"></div>
+      <div class="cover-veil"></div>
+      <div class="cover-content">
+        <div class="sigil" aria-hidden="true">☾</div>
+        <p class="eyebrow">Новогодняя история для Юлии</p>
+        <h1>Полночь<span>По ту сторону судьбы</span></h1>
+        <div class="cover-line"></div>
+        <p class="subtitle">До нового года осталось три минуты.<br>И одно невозможное совпадение.</p>
+        <button id="begin" class="primary">Открыть историю</button>
+        <button id="resume" class="secondary hidden">Продолжить историю</button>
+        <p class="small">Для полного погружения включи звук</p>
+      </div>
+    </section>
+    <section class="game hidden" id="game" aria-label="Визуальная новелла">
+      <header class="topbar">
+        <button id="homeButton" class="word-button" aria-label="Вернуться к обложке">☾ Полночь</button>
+        <div class="chapter-label" id="chapter">Глава I</div>
+        <div class="counter" id="counter"></div>
+      </header>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="observation" id="observation">
+        <div class="art-panel" id="artPanel" role="img" aria-label="Иллюстрация к сцене">
+          <div class="art-bg" id="artBg"></div>
+          <div class="art-view" id="artView"><img id="sceneArt" src="assets/home-1.webp" alt=""></div>
+          <div class="art-trim" aria-hidden="true"></div>
+          <div id="magic" class="magic" aria-hidden="true"></div>
+          <div id="location" class="location"></div>
+          <div id="toast" class="toast hidden" aria-live="polite"></div>
+          <div id="phoneScreen" class="phone-scene hidden" aria-label="Вымышленное уведомление в истории">
+            <div class="phone-device">
+              <div class="phone-status"><span>● ● ●</span><span>◈ ▰</span></div>
+              <div class="phone-lock" aria-hidden="true"><span></span></div>
+              <div class="phone-time">00:01</div>
+              <div class="phone-date">Пятница, 1 января</div>
+              <div class="phone-notification">
+                <div class="phone-app"><span class="notification-icon">◉</span><span>WhatsApp</span><small>сейчас</small></div>
+                <div class="phone-message"><img src="assets/malek-solo.webp" alt=""><div><strong>Малек</strong><p>Надеюсь, тебе понравился сегодняшний вечер.</p></div></div>
+              </div>
+              <div class="phone-bottom">✧</div>
+            </div>
+          </div>
+        </div>
+        <article class="dialog-panel" id="dialogPanel" aria-label="Текст истории">
+          <div class="speaker-row" id="speakerRow">
+            <img id="avatar" alt="" class="avatar hidden">
+            <div class="speaker-info">
+              <p id="speaker" class="speaker"></p>
+              <p id="sceneCue" class="cue"></p>
+            </div>
+            <span class="ornament" aria-hidden="true">✦</span>
+          </div>
+          <p id="line" class="dialogue" aria-live="polite"></p>
+          <div id="choices" class="choices hidden"></div>
+          <div id="wardrobe" class="wardrobe hidden" aria-label="Выбор наряда"></div>
+          <div id="tarot" class="tarot hidden" aria-label="Расклад Таро"></div>
+          <div class="dialog-bottom">
+            <button id="next" class="primary next">Продолжить <span aria-hidden="true">✧</span></button>
+            <span id="hint" class="hint">Пробел или нажатие на кадр</span>
+          </div>
+        </article>
+      </div>
+      <footer class="controls" aria-label="Управление историей">
+        <button id="back" class="control"><span aria-hidden="true">‹</span> Назад</button>
+        <button id="sound" class="control" aria-pressed="true"><span class="sound-symbol" aria-hidden="true">♪</span> Звук: вкл.</button>
+        <button id="auto" class="control" aria-pressed="false">Авто: выкл.</button>
+        <button id="restart" class="control">Сначала</button>
+      </footer>
+    </section>
+    <section id="end" class="end hidden" aria-label="Поздравление">
+      <div class="end-art"></div><div class="end-veil"></div>
+      <div class="end-content">
+        <div class="sigil">✧</div>
+        <p class="eyebrow">Глава 2027 открыта</p>
+        <h2>С Новым годом,<br>Юля!</h2>
+        <p>Пусть твоя история будет именно такой,<br>какой ты хочешь её прожить.</p>
+        <p class="signature">Люблю и крепко обнимаю. Твоя Настя ♡</p>
+        <div class="end-buttons">
+          <button id="replay" class="primary">Пройти снова</button>
+          <button id="endSound" class="secondary">Музыка: вкл.</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <audio id="music" src="assets/midnight.mp3" preload="none" loop></audio>
+  <dialog id="confirmDialog">
+    <p>Начать историю заново?</p>
+    <div><button id="cancelRestart" class="secondary">Отмена</button><button id="yesRestart" class="primary">Начать</button></div>
+  </dialog>
+  <noscript>Для прохождения открытки включите JavaScript в браузере.</noscript>
+</body>
+</html>
